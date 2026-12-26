@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creekside Post-Acute — Skilled Nursing & Rehab, San Jose</title>
+<style>
+  :root{
+    --black:#212121; --ice:#EAEFF5; --white:#FFFFFF; --muted:#7c8794; --soft:#7C9AC0;
+    --radius:28px;
+    --num:clamp(54px,6vw,88px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--white);color:var(--black);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+  b,strong{font-weight:500}
+
+  /* scroll progress */
+  .progress{position:fixed;left:0;top:0;height:2px;width:0;background:var(--black);z-index:100}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+  /* nav */
+  .pill-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--black);color:var(--white);font-size:14px;transition:transform .3s,background .3s}
+  .pill-btn:hover{transform:translateY(-2px);background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+  .pill-btn.light{background:var(--white);color:var(--black)}
+  .pill-btn.light:hover{background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+  .ghost{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;border:1px solid var(--black);font-size:14px;transition:.3s}
+  .ghost:hover{background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+
+  /* header (full-width bar) */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;height:86px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 48px;background:rgba(234,239,245,.22);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);border-bottom:1px solid rgba(33,33,33,.06)}
+  .logo{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.14em;font-weight:500;justify-self:start}
+  .logo-img{height:34px;width:auto;display:block}
+  .nav-links{display:flex;gap:29px}
+  .nav-links a{font-size:15px;color:#2a2f35;padding:6px 0;position:relative;transition:color .3s}
+  .nav-links a:hover{color:#0A2A5E}
+  .nav-links a.on{color:#7C9AC0}
+  .nav-links a.on::after{content:"";position:absolute;left:-16px;right:-16px;bottom:0;height:1px;background:#bac6d2}
+  .nav-right{display:flex;align-items:center;justify-content:flex-end;gap:22px;justify-self:end}
+  .loc{display:flex;align-items:center;gap:8px;font-size:15px;color:#2a2f35}
+  .loc svg{width:16px;height:16px;fill:#2a2f35}
+  .menu-btn{padding:12px 32px;border-radius:999px;background:#7C9AC0;font-size:15px;color:var(--black);transition:background .3s,color .3s}
+  .menu-btn:hover{background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+  @media (max-width:1000px){
+    .nav{grid-template-columns:1fr auto;padding:0 20px}
+    .nav-links,.loc{display:none}
+  }
+
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+  /* hero ambient background (still frame, slow drift) */
+  .hero-bg{position:absolute;inset:0;z-index:0;background:url(images/hero-bg.jpg) center/cover no-repeat;pointer-events:none;animation:heroDrift 40s ease-in-out infinite alternate;will-change:transform;transform-origin:center}
+  @keyframes heroDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-0.8%,-0.5%,0)}}
+  @media (prefers-reduced-motion:reduce){.hero-bg{animation:none}.hero-video{display:none}}
+  /* hero text separation */
+  .hero h1,.hero-copy p,.eyebrow{color:#fff}
+  .hero h1 .soft{color:#7C9AC0}
+  .hero .ghost{background:#7C9AC0;border-color:#7C9AC0}
+  .hero .ghost:hover{background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+  /* hero */
+  .hero{background:var(--ice);border-radius:0 0 40px 40px;padding:150px 0 70px;position:relative;overflow:hidden}
+  .hero-word{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:clamp(120px,21vw,300px);font-weight:300;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(33,33,33,.16);line-height:1;white-space:nowrap;user-select:none;pointer-events:none}
+  .hero-top{position:relative;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding-bottom:28px;z-index:2}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:22px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:#7C9AC0}
+  .hero h1{font-size:clamp(46px,6.2vw,92px);line-height:1.02;letter-spacing:-.03em;font-weight:300}
+  .hero h1 strong{font-weight:500}
+  .hero-copy{position:relative;isolation:isolate;z-index:2}
+  .hero-copy::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(18,22,28,.66),rgba(18,22,28,.36) 60%,rgba(18,22,28,0));filter:blur(22px)}
+  .hero-copy p{font-size:17px;max-width:440px;margin:26px 0 34px}
+  .hero-photo{position:relative;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;height:520px;background:var(--white)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+  .hero-photo.in img{transform:scale(1)}
+  .float{position:absolute;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:20px;padding:18px 22px;box-shadow:0 20px 40px rgba(33,33,33,.10)}
+  .float b{display:block;font-size:var(--num);font-weight:300;letter-spacing:-.02em;line-height:1}
+  .float span{font-size:12px;color:var(--muted)}
+  .f1{left:24px;bottom:24px}
+  .f2{right:24px;top:24px}
+  .hero-badges-band{position:relative;z-index:3;margin-top:-95px;background:transparent}
+  .hero-badges-band .wrap{display:flex;justify-content:flex-end}
+  .hero-badges{display:flex;gap:20px;align-items:center;justify-content:flex-end;flex-wrap:nowrap}
+  .hb{width:clamp(120px,14vw,190px);height:auto;flex:none;filter:drop-shadow(0 18px 30px rgba(33,33,33,.22))}
+
+  /* section head with arch numeral */
+  .sec{padding:140px 0}
+  .head{display:flex;align-items:center;gap:14px;color:#7C9AC0;margin-bottom:60px;transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .arch{width:50px;height:38px;flex:none;overflow:visible}
+  .arch path{fill:none;stroke:#0A2A5E;stroke-width:3;stroke-linecap:round}
+  .head .lbl{font-size:16px;line-height:1.2;color:#7C9AC0;white-space:nowrap}
+  .head .lbl b{display:inline;font-weight:500;margin-right:8px}
+  .big{font-size:clamp(34px,4.4vw,62px);line-height:1.1;letter-spacing:-.025em;max-width:980px}
+  .big strong{font-weight:500}
+  .big .soft{color:var(--soft)}
+
+  /* about */
+  .about-tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:56px}
+  .tag{padding:14px 22px;border-radius:999px;background:var(--ice);font-size:14px;transition:.3s}
+  .tag:hover{background:var(--black);color:var(--white)}
+  .about-row{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .about-row p{font-size:20px;line-height:1.5;color:#3d444c}
+  .about-row p + p{margin-top:24px}
+  .about-row .big-quote{font-size:clamp(28px,3vw,42px);line-height:1.2;letter-spacing:-.02em}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .flip{perspective:1400px;min-height:360px;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .flip:hover{transform:translateY(-8px)}
+  .flip-inner{position:relative;width:100%;height:100%;min-height:360px;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+  .flip:hover .flip-inner,.flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .front{background:var(--ice);padding:30px;display:flex;flex-direction:column;justify-content:space-between;border-radius:var(--radius)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .front .days{display:inline-block;margin-top:20px;padding:8px 14px;border-radius:999px;background:var(--white);font-size:12px}
+  .back{transform:rotateY(180deg);background:var(--black)}
+  .back img{width:100%;height:100%;object-fit:cover;opacity:.9}
+  .back .over{position:absolute;left:22px;right:22px;bottom:22px;color:var(--white);background:rgba(33,33,33,.55);backdrop-filter:blur(10px);border-radius:20px;padding:20px 22px}
+  .back .over h3{font-size:22px;font-weight:500;margin-bottom:6px}
+  .back .over p{font-size:14px;color:#dfe5ec}
+  .front .n{display:block;font-size:var(--num);font-weight:300;line-height:.8;color:#7C9AC0;letter-spacing:-.04em}
+  .front h3{font-size:24px;font-weight:500;margin-bottom:12px;letter-spacing:-.01em}
+  .front h3{font-size:24px;font-weight:500;margin-bottom:12px;letter-spacing:-.01em}
+  .front p{font-size:15px;color:#5a626b}
+  .days{display:inline-block;margin-top:20px;padding:8px 14px;border-radius:999px;background:var(--white);font-size:12px}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start}
+
+  /* process (dark row) */
+  .process{background:var(--black);color:var(--white);border-radius:40px;padding:90px 70px}
+  .process .big{color:var(--white)}
+  .process .big .soft{color:#4a525c}
+  .process .head .lbl{color:#4A525C}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid rgba(255,255,255,.14)}
+  .step{padding:34px 28px 0 0}
+  .step + .step{padding-left:28px;border-left:1px solid rgba(255,255,255,.14)}
+  .step .k{font-size:13px;color:#8d96a1;letter-spacing:.1em}
+  .step h4{font-size:22px;font-weight:500;margin:18px 0 12px}
+  .step p{font-size:15px;color:#a9b1bb}
+
+  /* gallery */
+  .gal{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:300px 300px;gap:18px}
+  .gal .ph{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--ice)}
+  .gal .ph:first-child{grid-row:span 2}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .ph:hover img{transform:scale(1.05)}
+  .ph .cap{position:absolute;left:18px;bottom:18px;background:var(--white);padding:8px 14px;border-radius:999px;font-size:13px}
+
+  /* stats band */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+  .stat{background:var(--ice);border-radius:var(--radius);padding:40px 34px}
+  .stat b{display:block;font-size:var(--num);font-weight:300;letter-spacing:-.04em;line-height:1;color:#7C9AC0}
+  .stat > span:last-child{display:block;margin-top:14px;font-size:15px;color:#5a626b;font-weight:300}
+  .stat .count{font-size:inherit;letter-spacing:inherit}
+
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .q{border:1px solid #dbe3ec;border-radius:var(--radius);padding:38px;display:flex;flex-direction:column;justify-content:space-between;min-height:320px;transition:.4s}
+  .q:hover{background:var(--ice);border-color:var(--ice)}
+  .q p{font-size:20px;line-height:1.45;letter-spacing:-.01em}
+  .q p strong{font-weight:500}
+  .q footer{font-size:14px;color:var(--muted);margin-top:30px}
+  .q .s{letter-spacing:4px;font-size:20px;margin-bottom:20px;color:#002855}
+
+  /* CTA */
+  .cta{background:var(--ice);border-radius:40px;padding:90px 70px;display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:end;position:relative;overflow:hidden}
+  .cta .arch-big{position:absolute;right:-40px;top:-60px;width:360px;opacity:.07;pointer-events:none}
+  .cta .arch-big path{fill:none;stroke:var(--black);stroke-width:14;stroke-linecap:round}
+  .cta-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .cta-meta{margin-top:40px;display:flex;gap:40px;font-size:15px;color:#4b535c;flex-wrap:wrap}
+  .cta-meta b{display:block;color:var(--black);font-size:18px;font-weight:500;margin-bottom:4px}
+
+  footer{padding:90px 0 50px;font-size:17px;color:var(--muted)}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;border-top:1px solid #dbe3ec;padding-top:50px}
+  .foot b{display:block;color:var(--black);font-weight:500;margin-bottom:12px}
+  .foot b.fh{font-size:clamp(28px,3vw,44px);text-transform:uppercase;letter-spacing:-.01em;line-height:1;font-weight:600;margin-bottom:8px}
+  .foot a:hover{color:var(--black)}
+  .foot-word{display:inline-block;font-size:clamp(70px,14vw,200px);font-weight:300;letter-spacing:-.05em;color:var(--ice);line-height:.9;margin-top:60px;white-space:nowrap;margin-left:-.045em}
+
+  /* contact (light) */
+  .ct{position:relative;overflow:hidden;border-radius:40px;padding:60px 64px 56px;background:linear-gradient(120deg,#c7d3e0 0%,#dfe6ef 55%,#f1f5fa 100%);color:var(--black)}
+  .ct-label{font-size:13px;color:#7b8794;margin-bottom:40px}
+  .ct-top{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+  .ct-title{font-size:clamp(56px,8vw,128px);line-height:.95;letter-spacing:-.04em;font-weight:300}
+  .ct-title strong{font-weight:700}
+  .ct-title .lt{color:#7C9AC0}
+  .ct-note{font-size:17px;max-width:260px;margin-top:70px;justify-self:end;text-align:left}
+  .ct-bottom{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;margin-top:90px;align-items:stretch}
+  .ct-left{display:flex;flex-direction:column;justify-content:space-between;gap:50px}
+  .ct-info{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}
+  .ct-info > div{display:flex;flex-direction:column;gap:6px}
+  .ci-k{font-size:17px;font-weight:500}
+  .ci-v{font-size:15px;color:#4b535c;line-height:1.5}
+  .ci-v a:hover{color:#0A2A5E}
+  .ct-form{display:grid;grid-template-columns:1fr 1fr;gap:40px 50px;position:relative}
+  .ct-col{display:flex;flex-direction:column;gap:36px}
+  .ct-form input,.ct-form textarea{font:inherit;font-size:20px;font-weight:300;color:var(--black);background:transparent;border:0;border-bottom:1px solid #aebfd2;padding:0 0 10px;outline:none;resize:none;width:100%}
+  .ct-form input::placeholder,.ct-form textarea::placeholder{color:#7C9AC0}
+  .ct-form input:focus,.ct-form textarea:focus{border-bottom-color:#0A2A5E}
+  .ct-send{grid-column:1;justify-self:start;margin-top:10px;background:var(--black);color:var(--white);border:0;border-radius:999px;padding:18px 0;width:210px;font:inherit;font-size:16px;cursor:pointer;transition:background .3s,color .3s}
+  .ct-send:hover{background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+  .ct-mail{display:inline-block;margin-top:0;font-size:clamp(28px,3.4vw,46px);font-weight:300;letter-spacing:-.02em;color:var(--black);transition:color .3s}
+  .ct-mail:hover{color:#0A2A5E}
+  @media (max-width:1000px){
+    .ct{padding:40px 26px}
+    .ct-top,.ct-bottom,.ct-form{grid-template-columns:1fr}
+    .ct-note{margin-top:20px;max-width:none}
+    .ct-send{grid-column:auto}
+  }
+  /* contact block (old) */
+  .contact{background:var(--black);color:var(--white);border-radius:40px;padding:90px 70px;overflow:hidden}
+  .c-top{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:center}
+  .c-title{font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.03em;font-weight:300}
+  .c-title strong{font-weight:600}
+  .c-title.accent{color:#7C9AC0}
+  .c-mail{font-size:20px;margin:34px 0 36px;color:#dfe5ec}
+  .c-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .c-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-size:16px;transition:background .3s,color .3s,border-color .3s}
+  .c-btn span{font-size:18px}
+  .c-btn.primary{background:#7C9AC0;color:#0A2A5E}
+  .c-btn.primary:hover{background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+  .c-btn.outline{border:1px solid rgba(255,255,255,.35);color:var(--white)}
+  .c-btn.outline:hover{background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+  .c-photo{border-radius:28px;overflow:hidden;height:420px}
+  .c-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .c-photo:hover img{transform:scale(1.05)}
+  .c-big{font-size:clamp(70px,11vw,176px);font-weight:300;letter-spacing:-.05em;line-height:.9;margin-top:70px}
+  .c-big .accent{color:#7C9AC0}
+  .c-bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:50px;padding-top:30px;border-top:1px solid rgba(255,255,255,.14);color:#a9b1bb;font-size:14px;flex-wrap:wrap}
+  .c-up{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:var(--white);font-size:20px;transition:background .3s,color .3s,border-color .3s}
+  .c-up:hover{background:#0A2A5E;border-color:#0A2A5E;color:#fff}
+  @media (max-width:1000px){
+    .c-top{grid-template-columns:1fr}
+    .contact{padding:50px 26px}
+    .c-photo{height:300px}
+  }
+  @media (max-width:1000px){
+    .wrap{padding:0 22px}
+    .nav-links{display:none}
+    .hero-grid,.about-row,.cta{grid-template-columns:1fr}
+    .svc,.steps,.stats{grid-template-columns:1fr 1fr}
+    .step + .step{border-left:0;padding-left:0}
+    .quotes{grid-template-columns:1fr}
+    .gal{grid-template-columns:1fr;grid-template-rows:auto}
+    .gal .ph{height:300px}
+    .gal .ph:first-child{grid-row:auto}
+    .process,.cta{padding:50px 28px}
+    .cta-btns{justify-content:flex-start}
+    .foot{grid-template-columns:1fr 1fr}
+    .hero-photo{height:380px}
+    .hb{width:140px}
+  }
+  @media (max-width:600px){
+    .svc,.steps,.stats,.foot{grid-template-columns:1fr}
+    .sec{padding:90px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <a class="logo" href="#top"><img class="logo-img" src="images/logo.png" alt="Creekside logo"><span>CREEKSIDE</span></a>
+  <div class="nav-links">
+    <a href="#top" class="on">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#results">Results</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <span class="loc"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>San Jose, CA</span>
+    <a class="menu-btn" href="#contact">Contact me</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video class="hero-video" src="videos/hero-loop.mp4" poster="images/hero-bg.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy rv">
+        <div class="eyebrow">Skilled Nursing · Rehab · San Jose, CA</div>
+        <h1>Recovery, <strong>built</strong> <span class="soft">around</span> you.</h1>
+        <p>A 130-bed skilled nursing facility focused on short-term rehabilitation, 24-hour registered nurses and personal care plans for every resident.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="pill-btn" href="#contact">Schedule a Tour →</a>
+          <a class="ghost" href="#services">Our services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+
+<div class="hero-badges-band">
+  <div class="wrap">
+    <div class="hero-badges rv d1">
+        <img class="hb" src="images/badge-overall.png" alt="5 Star Overall Rating">
+        <img class="hb" src="images/badge-quality.png" alt="5 Star Quality Measures">
+      </div>
+  </div>
+</div>
+
+
+<section class="sec" id="about">
+  <div class="wrap">
+    
+    <div class="about-row">
+      <div class="big rv">A new standard of <strong>skilled care</strong> <span class="soft">for every stage of recovery.</span></div>
+      <div class="rv d1">
+        <p>Creekside Post-Acute is located in sunny San Jose and has served the community for over 50 years. Our full team of therapists specializes in getting each resident back to their highest level of function.</p>
+        <p>Our large outdoor courtyard, many private rooms and a dedicated professional staff give every resident privacy, comfort and personal attention while they heal.</p>
+      </div>
+    </div>
+    <div class="about-tags rv">
+      <span class="tag">130 beds</span>
+      <span class="tag">Private rooms</span>
+      <span class="tag">24-hour nursing</span>
+      <span class="tag">Physical · Occupational · Speech therapy</span>
+      <span class="tag">IV therapy</span>
+      <span class="tag">Outdoor courtyard</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="services">
+  <div class="wrap">
+    
+    <h2 class="big rv" style="margin-bottom:60px">Care that <strong>moves</strong> <span class="soft">with you, from hospital to home.</span></h2>
+    <div class="svc">
+      <div class="flip rv ">
+        <div class="flip-inner">
+          <div class="face front">
+            <div><span class="n">01</span></div>
+            <div><h3>Skilled Nursing</h3><p>24-hour skilled nursing and registered nurses with specialized programs for medical diversity.</p><span class="days">24 / 7</span></div>
+          </div>
+          <div class="face back">
+            <img src="images/svc-1.jpg" alt="Skilled nursing care">
+            <div class="over"><h3>Skilled Nursing</h3><p>Courtyard</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip rv d1">
+        <div class="flip-inner">
+          <div class="face front">
+            <div><span class="n">02</span></div>
+            <div><h3>Post-Hospital Care</h3><p>Recently discharged and still need quality time to heal? Our team is here to help.</p><span class="days">Transition</span></div>
+          </div>
+          <div class="face back">
+            <img src="images/svc-2.jpg" alt="Post-hospital care">
+            <div class="over"><h3>Post-Hospital Care</h3><p>Private rooms</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip rv d2">
+        <div class="flip-inner">
+          <div class="face front">
+            <div><span class="n">03</span></div>
+            <div><h3>Short-Term Rehab</h3><p>Physical, occupational and speech therapy after surgery, injury or illness.</p><span class="days">Therapy</span></div>
+          </div>
+          <div class="face back">
+            <img src="images/svc-3.jpg" alt="Short-term rehabilitation">
+            <div class="over"><h3>Short-Term Rehab</h3><p>Rehabilitation gym</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip rv d3">
+        <div class="flip-inner">
+          <div class="face front">
+            <div><span class="n">04</span></div>
+            <div><h3>IV Therapy</h3><p>Fluids, specialty medications and nutrition, delivered as prescribed by the physician.</p><span class="days">As prescribed</span></div>
+          </div>
+          <div class="face back">
+            <img src="images/svc-4.jpg" alt="IV therapy">
+            <div class="over"><h3>IV Therapy</h3><p>Front fountain</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="process">
+      
+      <h2 class="big rv" style="margin-top:50px">From first call to <strong>full recovery</strong>, <span class="soft">every step is planned.</span></h2>
+      <div class="steps">
+        <div class="step rv"><span class="k">01</span><h4>Contact</h4><p>Call or email us to check availability. Private rooms fill up fast.</p></div>
+        <div class="step rv d1"><span class="k">02</span><h4>Assessment</h4><p>Our team reviews your medical needs and builds an individual plan with your physician.</p></div>
+        <div class="step rv d2"><span class="k">03</span><h4>Therapy</h4><p>Daily rehab sessions and 24-hour nursing support focused on your goals.</p></div>
+        <div class="step rv d3"><span class="k">04</span><h4>Going home</h4><p>We prepare you for a safe discharge with clear next steps.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="gallery">
+  <div class="wrap">
+    
+    <div class="gal">
+      <div class="ph rv"><img src="images/gym.jpg" alt="Rehabilitation gym"><span class="cap">Rehabilitation gym</span></div>
+      <div class="ph rv d1"><img src="images/room.jpg" alt="Semi-private room"><span class="cap">Semi-private room</span></div>
+      <div class="ph rv d2"><img src="images/fountain.jpg" alt="Front fountain"><span class="cap">Front fountain</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="results">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><b><span class="count" data-to="130">0</span></b><span>Skilled nursing beds</span></div>
+      <div class="stat rv d1"><b><span class="count" data-to="24">0</span>/7</b><span>Registered nurses on site</span></div>
+      <div class="stat rv d2"><b><span class="count" data-to="50">0</span>+</b><span>Years in San Jose</span></div>
+      <div class="stat rv d3"><b>5★</b><span>Medicare overall rating</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    
+    <div class="quotes">
+      <div class="q rv"><div><div class="s">★★★★★</div><p>“Great facility. Creekside is well-managed and organized. The nursing team provides <strong>great care</strong> and the staff is friendly.”</p></div><footer>— Ally I.</footer></div>
+      <div class="q rv d1"><div><div class="s">★★★★★</div><p>“The greatest facility for my mom. Although I am over a thousand miles away, I always felt <strong>the staff is the greatest</strong>.”</p></div><footer>— Catherine S.</footer></div>
+      <div class="q rv d2"><div><div class="s">★★★★★</div><p>“My mother has been there 2 years and she is very content. Loves the staff, her room is always clean and <strong>the food is better</strong> than most places.”</p></div><footer>— Denny S.</footer></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="contact">
+  <div class="wrap">
+    <div class="ct">
+      <div class="ct-label rv">Contact Us</div>
+      <div class="ct-top">
+        <h2 class="ct-title rv">We’re <span class="lt">here</span><br>to <strong>Help</strong></h2>
+        <p class="ct-note rv d1">Leave your contacts and we will contact you shortly.</p>
+      </div>
+      <div class="ct-bottom">
+        <div class="ct-left">
+        <div class="ct-info rv">
+          <div><span class="ci-k">Address</span><span class="ci-v">3580 Payne Ave<br>San Jose, CA 95117</span></div>
+          <div><span class="ci-k">Phone</span><span class="ci-v"><a href="tel:4082487100">(408) 248-7100</a></span></div>
+          <div><span class="ci-k">Fax</span><span class="ci-v">408-248-1856</span></div>
+          <div><span class="ci-k">Tour</span><span class="ci-v"><a href="https://creeksideskillednursing.com/schedule-a-tour/">Schedule a visit</a></span></div>
+        </div>
+          <a class="ct-mail rv" href="mailto:creekside@linkshealth.com">creekside@linkshealth.com</a>
+        </div>
+        <form class="ct-form rv d1" action="mailto:creekside@linkshealth.com" method="post" enctype="text/plain">
+          <div class="ct-col">
+            <input name="name" placeholder="Full name" required>
+            <textarea name="message" rows="2" placeholder="Briefly describe your problem"></textarea>
+          </div>
+          <div class="ct-col">
+            <input name="phone" placeholder="Phone number">
+            <input name="date" placeholder="Preferred date of visit">
+          </div>
+          <button class="ct-send" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="images/logo.png" alt="Creekside logo" style="height:56px;width:auto;margin-bottom:18px;display:block"><b>Creekside Post-Acute</b>A 130-bed skilled nursing facility specializing in short-term rehabilitation, serving San Jose for over 50 years.</div>
+      <div><b class="fh">Navigate</b><a href="#about">About</a><br><a href="#services">Services</a><br><a href="#results">Results</a><br><a href="#contact">Contact</a></div>
+      <div><b class="fh">Phone</b><a href="tel:4082487100">408-248-7100</a></div>
+      <div><b class="fh">Email</b><a href="mailto:creekside@linkshealth.com">creekside@linkshealth.com</a></div>
+    </div>
+    <div class="foot-word"><span id="fwText">CREEKSIDE</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // scroll progress
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1) * 100) + '%';
+    const hero = document.querySelector('.hero-word');
+    if (hero) hero.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  document.querySelectorAll('.flip').forEach(f => f.addEventListener('click', () => f.classList.toggle('flipped')));
+
+  // count-up
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, to = +el.dataset.to; let n = 0;
+    const tick = () => { n += Math.max(1, Math.ceil(to / 35)); if (n >= to) el.textContent = to; else { el.textContent = n; requestAnimationFrame(tick); } };
+    tick(); cio.unobserve(el);
+  }), { threshold: 0.6 });
+  document.querySelectorAll('.count').forEach(el => cio.observe(el));
+
+  // nav active state
+  const links = document.querySelectorAll('.nav-links a');
+  const secIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['top','about','services','results','contact'].forEach(id => { const el = document.getElementById(id); if (el) secIO.observe(el); });
+  // fit big CREEKSIDE word so its right edge lines up with the last footer column
+  function fitFooterWord(){
+    const span = document.getElementById('fwText');
+    if (!span) return;
+    const cols = document.querySelectorAll('.foot > div');
+    const first = cols[0];
+    if (!first) return;
+    span.parentElement.style.fontSize = '100px';
+    const base = span.getBoundingClientRect().width;
+    const left = first.getBoundingClientRect().left;          // start level with top-left item (logo)
+    const target = document.documentElement.clientWidth - left - 24; // runs to the right edge of the screen
+    span.parentElement.style.fontSize = (100 * target / base) + 'px';
+  }
+  addEventListener('resize', fitFooterWord);
+  document.fonts && document.fonts.ready.then(fitFooterWord);
+  addEventListener('load', fitFooterWord);
+  fitFooterWord();
+})();
+</script>
+</body>
+</html>
